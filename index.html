@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tech Mentor Simulator - Chai aur Code & Building Devs</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Marked Markdown Parser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-hitesh">
+  <div class="app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <span class="logo-icon"><i data-lucide="terminal"></i></span>
+          <h1>DevSim <span class="logo-badge">AI</span></h1>
+        </div>
+        <p class="sidebar-subtitle">Simulate conversations with top Indian tech educators</p>
+      </div>
+
+      <!-- Persona Selector Cards -->
+      <div class="persona-selector">
+        <h2>Choose Your Mentor</h2>
+        
+        <button class="persona-card active" id="btn-hitesh" onclick="switchPersona('hitesh')">
+          <div class="persona-badge theme-color-hitesh">Chai aur Code</div>
+          <div class="persona-avatar-wrapper">
+            <!-- Custom SVG avatar representing Hitesh -->
+            <div class="avatar-svg-placeholder hitesh-svg">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="48" fill="#78350f" />
+                <path d="M30 75 C30 55, 70 55, 70 75" fill="#f59e0b" />
+                <circle cx="50" cy="40" r="16" fill="#fcd34d" />
+                <!-- Eyeglasses -->
+                <rect x="36" y="36" width="10" height="8" rx="2" fill="none" stroke="#78350f" stroke-width="2" />
+                <rect x="54" y="36" width="10" height="8" rx="2" fill="none" stroke="#78350f" stroke-width="2" />
+                <line x1="46" y1="40" x2="54" y2="40" stroke="#78350f" stroke-width="2" />
+                <!-- Smile -->
+                <path d="M44 48 Q50 52 56 48" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+                <!-- Coffee/Chai Steam -->
+                <path d="M50 15 Q48 10 50 5" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="status-indicator online"></div>
+          </div>
+          <div class="persona-info">
+            <h3>Hitesh Choudhary</h3>
+            <span class="tagline">"Don't be a tutorial dev"</span>
+          </div>
+        </button>
+
+        <button class="persona-card" id="btn-piyush" onclick="switchPersona('piyush')">
+          <div class="persona-badge theme-color-piyush">Building Devs</div>
+          <div class="persona-avatar-wrapper">
+            <!-- Custom SVG avatar representing Piyush -->
+            <div class="avatar-svg-placeholder piyush-svg">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="48" fill="#1e1b4b" />
+                <path d="M30 75 C30 55, 70 55, 70 75" fill="#6366f1" />
+                <circle cx="50" cy="40" r="16" fill="#c7d2fe" />
+                <!-- Tech headset -->
+                <path d="M30 40 A20 20 0 0 1 70 40" fill="none" stroke="#818cf8" stroke-width="3" />
+                <rect x="29" y="36" width="4" height="8" rx="1" fill="#818cf8" />
+                <rect x="67" y="36" width="4" height="8" rx="1" fill="#818cf8" />
+                <!-- Eyeglasses -->
+                <rect x="36" y="36" width="10" height="8" rx="2" fill="none" stroke="#1e1b4b" stroke-width="2" />
+                <rect x="54" y="36" width="10" height="8" rx="2" fill="none" stroke="#1e1b4b" stroke-width="2" />
+                <line x1="46" y1="40" x2="54" y2="40" stroke="#1e1b4b" stroke-width="2" />
+                <!-- Smile -->
+                <path d="M45 49 Q50 53 55 49" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="status-indicator online"></div>
+          </div>
+          <div class="persona-info">
+            <h3>Piyush Garg</h3>
+            <span class="tagline">"Building devs, not just apps"</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Quick Bio Info Panel -->
+      <div class="bio-panel">
+        <h4 id="bio-title">Hitesh Choudhary</h4>
+        <p id="bio-text">Loading bio...</p>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <div class="sidebar-controls">
+        <button class="ctrl-btn" id="btn-open-settings" title="Settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </button>
+        <button class="ctrl-btn" id="btn-open-docs" title="Documentation">
+          <i data-lucide="book-open"></i>
+          <span>Docs</span>
+        </button>
+        <button class="ctrl-btn danger" id="btn-clear-chat" title="Clear Chat">
+          <i data-lucide="trash-2"></i>
+          <span>Clear Chat</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="mentor-details">
+          <div class="active-avatar" id="header-avatar-container">
+            <!-- Dynamic SVG Injection -->
+          </div>
+          <div>
+            <h2 id="header-mentor-name">Hitesh Choudhary</h2>
+            <div class="mentor-status">
+              <span class="pulse-dot"></span>
+              <span id="header-mentor-tagline">Don't be a tutorial developer - be a real-world developer!</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-status-badge" id="api-indicator" title="Click to open settings">
+          <i data-lucide="zap-off"></i>
+          <span id="api-status-text">Demo Mode</span>
+        </div>
+      </header>
+
+      <!-- Chat Feed -->
+      <section class="chat-feed" id="chat-feed">
+        <!-- Messages are dynamically loaded here -->
+      </section>
+
+      <!-- Suggested Prompts / Icebreakers -->
+      <div class="suggested-prompts-wrapper">
+        <span class="suggested-label">Ask about:</span>
+        <div class="suggested-prompts-container" id="suggested-prompts">
+          <!-- Suggested buttons loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <footer class="chat-input-bar">
+        <form id="chat-form" class="chat-input-form" onsubmit="handleFormSubmit(event)">
+          <input 
+            type="text" 
+            id="user-input" 
+            placeholder="Ask Hitesh Choudhary a coding question..." 
+            autocomplete="off"
+            maxlength="2000"
+            required
+          >
+          <button type="submit" class="send-btn" id="btn-send" title="Send Message">
+            <i data-lucide="send"></i>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2><i data-lucide="settings"></i> DevSim Settings</h2>
+        <button class="modal-close" id="btn-close-settings">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="alert-info-box">
+          <i data-lucide="info"></i>
+          <p>This simulator calls the Google Gemini API directly from your browser. Your key is stored in your browser's local storage and is never uploaded elsewhere.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="settings-api-key">Gemini API Key</label>
+          <div class="input-with-action">
+            <input type="password" id="settings-api-key" placeholder="AIzaSy...">
+            <button type="button" class="toggle-password" id="btn-toggle-key-visibility">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <p class="form-help">Don't have a key? Get a free API Key from <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio <i data-lucide="external-link" style="display:inline-block;width:12px;height:12px;vertical-align:middle;"></i></a>.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="settings-model">LLM Model</label>
+          <select id="settings-model">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended - Fast & Smart)</option>
+            <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+            <option value="gemini-1.5-pro">Gemini 1.5 Pro (Deep reasoning)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="settings-temperature">Creativity (Temperature: <span id="temp-val">0.7</span>)</label>
+            <input type="range" id="settings-temperature" min="0.1" max="1.5" step="0.1" value="0.7">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="settings-use-mock" checked>
+            <span>Use Demo Mode (canned custom responses) if API key is invalid/missing</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-settings">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documentation Modal -->
+  <div class="modal-overlay" id="docs-modal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2><i data-lucide="book-open"></i> Project Architecture & Documentation</h2>
+        <button class="modal-close" id="btn-close-docs">&times;</button>
+      </div>
+      <div class="modal-content">
+        <!-- Tab navigation inside documentation -->
+        <div class="tab-navigation">
+          <button class="tab-btn active" onclick="switchDocTab('doc-intro')">Introduction</button>
+          <button class="tab-btn" onclick="switchDocTab('doc-data')">Data Preparation</button>
+          <button class="tab-btn" onclick="switchDocTab('doc-prompt')">Prompt Strategy</button>
+          <button class="tab-btn" onclick="switchDocTab('doc-context')">Context Management</button>
+          <button class="tab-btn" onclick="switchDocTab('doc-samples')">Sample Chats</button>
+        </div>
+
+        <div class="tab-panes">
+          <!-- Pane 1 -->
+          <div class="tab-pane active" id="doc-intro">
+            <h3>Project Overview</h3>
+            <p>This AI-powered simulator recreates the speaking styles, teaching methods, and technical scopes of two of India's most popular software engineering content creators:</p>
+            <ul>
+              <li><strong>Hitesh Choudhary</strong>: Founder of <em>Chai aur Code</em>. Known for beginner-friendly tutorials, conceptual simplification, high-energy Hinglish explanations, and the philosophy of building real-world projects over watching tutorials endlessly.</li>
+              <li><strong>Piyush Garg</strong>: Known for full-stack engineering, DevOps, system design, and <em>"building devs, not just apps"</em>. He focuses on under-the-hood low-level mechanisms (event loop, Docker networks, raw sockets, WebRTC).</li>
+            </ul>
+            <p>The site runs completely client-side in the browser using the official Google Gemini API (v1beta API endpoints). If an API key is not supplied, it falls back to a custom-written local responder ("Demo Mode") that models their signature styles dynamically.</p>
+          </div>
+
+          <!-- Pane 2 -->
+          <div class="tab-pane" id="doc-data">
+            <h3>How the Persona Data was Collected & Prepared</h3>
+            <p>To accurately replicate both mentors, we reviewed dozens of publicly available resources including YouTube playlists, blog posts, repository READMEs, and Twitter interactions:</p>
+            
+            <h4>1. Hitesh Choudhary Core Corpus</h4>
+            <ul>
+              <li><strong>YouTube Channel</strong>: <em>Chai aur Code</em> (Hindi) and his English self-titled channel. Key series reviewed include the "JavaScript Series", "React Cohort", and "Backend Series".</li>
+              <li><strong>Style Anchors</strong>: Consistent themes surrounding "Chai" (tea) as a mental catalyst, addressing the audience as "dosto", "everyone", or "guys".</li>
+              <li><strong>Pedagogical Stance</strong>: Strongly anti-gatekeeping, highly encouraging, emphasizes reading docs over copy-pasting, and repeatedly defines the difference between a "tutorial developer" and a "real-world developer".</li>
+            </ul>
+
+            <h4>2. Piyush Garg Core Corpus</h4>
+            <ul>
+              <li><strong>YouTube Channel</strong>: Self-titled channel covering Node.js core, WebRTC, Redis, Kafka, and Docker.</li>
+              <li><strong>Style Anchors</strong>: Straightforward engineering tone, introducing with "Hey everyone, Piyush here!", using expressions like "Suno, scene kya hai...", "Let's debug it", "Under the hood".</li>
+              <li><strong>Pedagogical Stance</strong>: Strongly emphasizes systems engineering, performance trade-offs, network protocols, system-level configurations, and production-grade architectures.</li>
+            </ul>
+          </div>
+
+          <!-- Pane 3 -->
+          <div class="tab-pane" id="doc-prompt">
+            <h3>Prompt Engineering Strategy</h3>
+            <p>Each persona is controlled by a structured system instruction fed directly to the Gemini API during each transaction. The prompts are optimized to anchor tone and language choices:</p>
+            
+            <h4>System Instruction Blueprint</h4>
+            <pre><code>[Identity & Background Definition] -> [Linguistic Style Guidelines (Hinglish/English mix, key catchphrases)] -> [Pedagogical Stance (Supportive sibling vs. Pragmatic engineer)] -> [Formatting Rules (Code styling, lists, tone)] -> [Few-Shot Anchors]</code></pre>
+            
+            <p><strong>Persona Anchors (Hitesh):</strong> Explicitly mandates the inclusion of friendly encouragement, tea references, and warnings about becoming a tutorial developer.</p>
+            <p><strong>Persona Anchors (Piyush):</strong> Mandates starting with his signature greeting, skipping generic greeting fluff in replies, utilizing numbered lists for technical steps, and providing fully complete, clean TypeScript/ES6 code blocks.</p>
+          </div>
+
+          <!-- Pane 4 -->
+          <div class="tab-pane" id="doc-context">
+            <h3>Context Management Approach</h3>
+            <p>To ensure responses remain context-aware and cohesive over long sessions, we implement a custom sliding-window history system:</p>
+            <ul>
+              <li><strong>State Isolation</strong>: Chat histories for Hitesh and Piyush are stored separately in browser state and synced to <code>localStorage</code>. Users can switch mentors fluidly, and their conversations are reloaded dynamically.</li>
+              <li><strong>Conversation Windows</strong>: We feed the latest 10 messages (5 user turns, 5 model turns) along with the core system prompt to the Gemini API. This keeps latency low and ensures key architectural context isn't lost.</li>
+              <li><strong>Token/Context Safety</strong>: Chat inputs are capped at 2,000 characters, and system prompts are kept under 600 tokens to ensure maximum compatibility across Gemini 1.5, 2.0, and 2.5 Flash endpoints.</li>
+            </ul>
+          </div>
+
+          <!-- Pane 5 -->
+          <div class="tab-pane" id="doc-samples">
+            <h3>Sample Conversations</h3>
+            <div class="sample-conv-box">
+              <div class="sample-chat-header theme-color-hitesh">Hitesh Choudhary Persona</div>
+              <div class="sample-message user"><strong>User:</strong> How do I learn coding fast?</div>
+              <div class="sample-message model"><strong>Hitesh Choudhary:</strong> Hey dosto, welcome! Suno, coding seekhne ka koi fast-track short-cut nahi hota. Sabse pehli baat toh yeh ki log "fast" ke peeche bhaagte hain aur tutorial developer ban ke reh jaate hain. Aapko agar sikhna hai, toh hands-on kaam karna padega. Ek code block uthao, usko likho, console.log karke dekho ki kya change ho raha hai. Ek simple html page banao, phir css add karo. Aaj hi VS Code install karo, ek cup chai banao aur code likhna shuru karo. Coding step-by-step hi seekhoge. Keep coding!</div>
+            </div>
+
+            <div class="sample-conv-box" style="margin-top: 15px;">
+              <div class="sample-chat-header theme-color-piyush">Piyush Garg Persona</div>
+              <div class="sample-message user"><strong>User:</strong> Why is Node.js single-threaded?</div>
+              <div class="sample-message model"><strong>Piyush Garg:</strong> Hey everyone, Piyush here! This is a very common question. Under the hood, Node.js uses V8 for execution, and it runs JavaScript on a single thread. But here is the catch: Node.js is NOT fully single-threaded. Let's break it down:
+1. <strong>Event Loop:</strong> Javascript runs on the main thread, handling tasks, event emissions, and execution callbacks.
+2. <strong>Worker Pool (Libuv):</strong> For heavy multi-threaded background tasks (like cryptography, file I/O operations, compression), Node delegtes the tasks to libuv's worker pool, which spins up separate thread pools under the hood.
+3. <strong>Non-blocking I/O:</strong> When I/O is complete, libuv notifies the event loop, which schedules the callback. 
+This is why Node is extremely fast for I/O bound apps but slower for heavy CPU computing. Let me know if that makes sense!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-close-docs-bottom">Done Reading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Onboarding Overlay -->
+  <div class="modal-overlay active" id="onboarding-overlay">
+    <div class="modal-box onboarding">
+      <div class="modal-logo">
+        <svg viewBox="0 0 100 100" width="60" height="60">
+          <circle cx="50" cy="50" r="48" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+          <text x="50%" y="60%" font-size="32" font-family="Outfit, sans-serif" font-weight="bold" fill="#f59e0b" text-anchor="middle">DS</text>
+        </svg>
+      </div>
+      <h2>Welcome to DevSim AI Simulator</h2>
+      <p class="onboarding-desc">Simulate authentic conversations and teaching sessions with <strong>Hitesh Choudhary</strong> and <strong>Piyush Garg</strong>, matching their exact tone and personality styles.</p>
+
+      <div class="onboarding-action-card">
+        <h3>1. Get Full AI Chat Capabilities</h3>
+        <p>To talk freely with the AI mentors, enter your Gemini API Key. You can get a free one instantly from Google AI Studio.</p>
+        <div class="input-with-action">
+          <input type="password" id="onboarding-api-key" placeholder="Paste your Gemini API Key here...">
+          <button type="button" class="toggle-password" id="btn-toggle-onboarding-visibility">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="link-external">Get Key from AI Studio <i data-lucide="external-link"></i></a>
+          <button class="btn btn-primary" id="btn-submit-onboarding-key">Connect AI Key</button>
+        </div>
+      </div>
+
+      <div class="onboarding-divider"><span>OR</span></div>
+
+      <div class="onboarding-action-card secondary">
+        <h3>2. Run in Demo Mode</h3>
+        <p>Don't have an API key right now? You can still test the website immediately using our local mock responses representing both mentors' signature styles.</p>
+        <button class="btn btn-secondary w-full" id="btn-start-demo-mode">Start in Demo Mode (No Key Needed)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core App Logic Scripts -->
+  <script src="persona_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
