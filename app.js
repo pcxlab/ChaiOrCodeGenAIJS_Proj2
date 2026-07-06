@@ -243,19 +243,24 @@ function saveSettings() {
 // Update the visually premium API status bar indicator
 function updateApiStatusIndicator() {
   const badge = document.getElementById('api-indicator');
-  const text = document.getElementById('api-status-text');
-  
+
+  if (!badge) return;
+
   if (!useMock && apiKey) {
     badge.className = "api-status-badge active";
     badge.title = `Connected to Google AI Cloud via ${selectedModel}`;
-    text.innerText = "AI Live Connected";
-    badge.querySelector('i').setAttribute('data-lucide', 'zap');
   } else {
     badge.className = "api-status-badge";
     badge.title = "Running locally using custom-engineered simulation files";
-    text.innerText = "Demo Mode";
-    badge.querySelector('i').setAttribute('data-lucide', 'zap-off');
   }
+
+  // Rebuild the badge so Lucide can recreate the icon
+  badge.innerHTML = `
+    <i data-lucide="${(!useMock && apiKey) ? 'zap' : 'zap-off'}"></i>
+    <span id="api-status-text">${(!useMock && apiKey) ? 'AI Live Connected' : 'Demo Mode'}</span>
+  `;
+
+  // Convert <i data-lucide> into SVG
   lucide.createIcons();
 }
 
